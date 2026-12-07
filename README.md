@@ -54,32 +54,32 @@ No texts with conflicting labels were found. The cleaned file is saved as `WELFa
 ## Method (`train_model.py`)
 
 1. Combine title and text into one input.
-2. Use a **group-aware split** to ensure related articles do not appear in both training and testing sets, preventing data leakage. 
-3. Convert text to features using **TF-IDF** (English stop words removed, up to 50,000 features, unigrams and bigrams, `min_df=2`, sublinear TF).
-4. Train two models and compare them:
+2. Use a **group-aware split** (`StratifiedGroupKFold`) to ensure related articles do not appear in both training and testing sets, preventing data leakage.
+3. Split the data into **60% Training (37,298)**, **20% Validation (12,432)**, and **20% Testing (12,434)**. 
+4. Convert text to features using **TF-IDF** (English stop words removed, up to 50,000 features, unigrams and bigrams, `min_df=2`, sublinear TF).
+5. Train two models on the training set and evaluate them on the validation set:
    - **Multinomial Naive Bayes** (baseline)
    - **Logistic Regression** (alternative model)
-5. Select the model with the best F1-score and save it as `fake_news_model.joblib`, together with `tfidf_vectorizer.joblib` and `metrics.json`.
+6. Select the model with the best validation F1-score and save it as `fake_news_model.joblib`, together with `tfidf_vectorizer.joblib` and `metrics.json`.
+7. Perform a final evaluation of the best model on the unseen test set.
 
-## Results (test set)
+## Results (Final Test Set, 12,434 articles)
 
-Precision, recall, and F1 are for the **FAKE** class.
+Precision, recall, and F1 are for the **FAKE** class (macro-averaged).
 
 | Model | Accuracy | Precision | Recall | F1-Score |
 |---|---|---|---|---|
-| Multinomial Naive Bayes | 90.08% | 87.56% | 90.48% | 88.99% |
-| **Logistic Regression (final)** | **95.59%** | **94.50%** | **96.80%** | **95.60%** |
+| Multinomial Naive Bayes | 89.65% | 89.45% | 89.68% | 89.55% |
+| **Logistic Regression (final)** | **95.59%** | **95.57%** | **95.49%** | **95.53%** |
 
-*(Note: Update the Precision/Recall/F1 numbers above if you have the exact values from your final `metrics.json`, but 95.59% is the main accuracy).*
-
-Confusion matrix of the final model:
+Confusion matrix of the final model on the test set:
 
 | | Predicted REAL | Predicted FAKE |
 |---|---|---|
-| **Actual REAL** | 6,721 | 203 |
-| **Actual FAKE** | 272 | 5,242 |
+| **Actual REAL** | 6,671 | 250 |
+| **Actual FAKE** | 298 | 5,215 |
 
-**Near-duplicate check:** in a random sample of 2,000 test articles, 2.80% had a similarity of 0.90 or higher to a training article, so the risk of leakage from near-duplicates is small.
+**Near-duplicate check:** Out of 12,434 test articles, only 172 (1.38%) had a similarity score >= 0.80 to a training article, and only 38 (0.31%) had a similarity >= 0.95. The risk of leakage from near-duplicates is therefore minimal.
 
 ## Limitations
 
