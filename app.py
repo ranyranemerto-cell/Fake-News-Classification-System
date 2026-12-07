@@ -128,9 +128,11 @@ st.caption(
 )
 
 st.info(
-    "Note: This model detects writing patterns associated with fake news. "
-    "It does not verify the absolute factual truth of the content. "
-    "It supports English-language news only."
+    "This model identifies writing patterns commonly associated with "
+    "fake and real-style news articles. Its predictions do not confirm "
+    "whether an article is factually true or false. All results should "
+    "be verified through reliable sources and fact-checking. "
+    "This application currently supports English-language news articles only."
 )
 
 st.divider()

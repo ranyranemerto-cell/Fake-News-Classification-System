@@ -3,29 +3,39 @@
   "comparison": [
     {
       "Model": "Multinomial Naive Bayes",
-      "Accuracy": 0.9008,
-      "Precision": 0.8756,
-      "Recall": 0.9048,
-      "F1-Score": 0.8899
+      "Accuracy": 0.8965,
+      "Precision": 0.8945,
+      "Recall": 0.8968,
+      "F1-Score": 0.8955
     },
     {
       "Model": "Logistic Regression",
-      "Accuracy": 0.9618,
-      "Precision": 0.9627,
-      "Recall": 0.9507,
-      "F1-Score": 0.9567
+      "Accuracy": 0.9579,
+      "Precision": 0.9581,
+      "Recall": 0.9565,
+      "F1-Score": 0.9572
     }
   ],
   "confusion_matrix": [
     [
-      6721,
-      203
+      6671,
+      250
     ],
     [
-      272,
-      5242
+      298,
+      5215
     ]
   ],
-  "train_size": 49748,
-  "test_size": 12438
+  "train_size": 37298,
+  "validation_size": 12432,
+  "test_size": 12434,
+  "train_groups": 36525,
+  "validation_groups": 12174,
+  "test_groups": 12171,
+  "test_performance": {
+    "accuracy": 0.9559,
+    "precision": 0.9557,
+    "recall": 0.9549,
+    "f1_score": 0.9553
+  }
 }
