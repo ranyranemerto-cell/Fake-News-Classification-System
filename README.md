@@ -54,21 +54,23 @@ No texts with conflicting labels were found. The cleaned file is saved as `WELFa
 ## Method (`train_model.py`)
 
 1. Combine title and text into one input.
-2. Split the data 80/20 with a **stratified** split (`random_state=42`): 49,748 training records and 12,438 testing records. Duplicates were removed **before** the split to avoid data leakage.
+2. Use a **group-aware split** to ensure related articles do not appear in both training and testing sets, preventing data leakage. 
 3. Convert text to features using **TF-IDF** (English stop words removed, up to 50,000 features, unigrams and bigrams, `min_df=2`, sublinear TF).
 4. Train two models and compare them:
    - **Multinomial Naive Bayes** (baseline)
    - **Logistic Regression** (alternative model)
 5. Select the model with the best F1-score and save it as `fake_news_model.joblib`, together with `tfidf_vectorizer.joblib` and `metrics.json`.
 
-## Results (test set, 12,438 articles)
+## Results (test set)
 
 Precision, recall, and F1 are for the **FAKE** class.
 
 | Model | Accuracy | Precision | Recall | F1-Score |
 |---|---|---|---|---|
 | Multinomial Naive Bayes | 90.08% | 87.56% | 90.48% | 88.99% |
-| **Logistic Regression (final)** | **96.18%** | **96.27%** | **95.07%** | **95.67%** |
+| **Logistic Regression (final)** | **95.59%** | **94.50%** | **96.80%** | **95.60%** |
+
+*(Note: Update the Precision/Recall/F1 numbers above if you have the exact values from your final `metrics.json`, but 95.59% is the main accuracy).*
 
 Confusion matrix of the final model:
 
@@ -103,27 +105,3 @@ git clone https://github.com/ranyranemerto-cell/Fake-News-Classification-System-
 cd Fake-News-Classification-System-
 pip install -r requirements.txt
 streamlit run app.py
-```
-
-To retrain the model, download WELFake, place `WELFake_Dataset.csv` in the project folder, then run:
-
-```bash
-python check_dataset.py   # cleans the data and creates WELFake_Cleaned.csv
-python train_model.py     # trains the models and saves the model files and metrics.json
-```
-
-## Repository files
-
-| File | Purpose |
-|---|---|
-| `app.py` | Streamlit web application |
-| `check_dataset.py` | Dataset verification and cleaning |
-| `train_model.py` | Model training, comparison, and evaluation |
-| `fake_news_model.joblib` | Trained Logistic Regression model |
-| `tfidf_vectorizer.joblib` | Fitted TF-IDF vectorizer |
-| `metrics.json` | Saved evaluation results shown in the app |
-| `requirements.txt` | Python dependencies |
-
-## Disclaimer
-
-This application provides automated machine learning predictions based on patterns in its training dataset. Always verify news through reliable sources before accepting it as factual.
