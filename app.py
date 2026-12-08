@@ -224,8 +224,7 @@ if classify_clicked:
             "Please verify with reliable news sources before accepting "
             "or sharing this article."
         )
- 
-        # Explanation
+
         fake_words, real_words = top_words(model, vectorizer, vec)
         if fake_words or real_words:
             with st.expander("Why this prediction? (top influencing words)"):
