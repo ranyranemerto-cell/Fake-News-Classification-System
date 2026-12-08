@@ -104,12 +104,12 @@ Confusion matrix on the test set:
 
 ## Limitations
 
-- **English-language news only.** Filipino and other languages are not supported.
-- The dataset is mostly US political news from around 2016-2017, so performance may drop on newer or different topics.
-- The model learns **writing style, not facts**. A well-written false article may be classified as REAL-style, and a sensational true article as FAKE-style.
-- Dataset labels largely follow the news source. Formal news-agency wording (for example "said", "Washington", "spokesman") tends to push predictions toward REAL, which shows the model partly learns source style.
-- Reported accuracy applies to this dataset and is not a guarantee of real-world performance.
-- Results are estimates and always need fact-checking with reliable sources.
+- English-language news only.
+- Trained on the WELFake dataset, which is mostly US political news from around 2016-2017. Performance may drop on newer or different topics.
+- Labels in the dataset largely follow the news source, so the model may partly learn source style (headline format, phrasing) rather than whether the claims are true.
+- Near-duplicate articles were grouped and kept in the same data split, but some similar articles may remain and could slightly inflate scores.
+- The model learns writing style, not facts. A well-written false article may be classified as REAL-style, and a sensational true article as FAKE-style.
+- Results are estimates that require fact-checking.
 
 ## Tech stack and libraries
 
