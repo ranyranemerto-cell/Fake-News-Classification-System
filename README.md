@@ -111,6 +111,13 @@ Confusion matrix on the test set:
 - The model learns writing style, not facts. A well-written false article may be classified as REAL-style, and a sensational true article as FAKE-style.
 - Results are estimates that require fact-checking.
 
+## Team Members
+
+- Rany Rane M. Merto
+- Kristine Rose Buyan
+
+Final project for **CpE Elec 1**. Instructor: Issa Joyce C. Carsula.
+
 ## Tech stack and libraries
 
 - Python
