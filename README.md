@@ -2,16 +2,6 @@
 
 A machine learning and natural language processing (NLP) web application that classifies **English-language** news articles as **REAL-style** or **FAKE-style**, built with Python, scikit-learn, and Streamlit.
 
-**Live demo:** https://verify-fact-fake-news-system.streamlit.app
-
-> **Important:** This system detects *writing patterns* associated with fake news. It does **not** verify whether the content is factually true. Predictions are automated estimates that require fact-checking.
-
----
-
-# Fake News Classification System
-
-A machine learning and natural language processing (NLP) web application that classifies **English-language** news articles as **REAL-style** or **FAKE-style**, built with Python, scikit-learn, and Streamlit.
-
 **Live demo:** https://verify-fact-fake-news-system.streamlit.app/
 
 > **Important:** This system detects *writing patterns* associated with fake news. It does **not** verify whether the content is factually true. Predictions are automated estimates that require fact-checking.
@@ -57,10 +47,10 @@ Related paper: Verma, P. K., Agrawal, P., Amorim, I., & Prodan, R. "WELFake: Wor
 |---|---|
 | Original dataset | 72,134 |
 | After removing missing or empty title/text | 70,793 |
-| After removing 8,607 duplicate texts | 62,186 |
-| Final dataset loaded by `train_model.py` | **62,164** |
+| Unique texts (8,607 duplicate texts counted) | 62,186 |
+| After removing texts that had conflicting labels, then dropping duplicate texts | **62,164** |
 
-No texts with conflicting labels were found. The cleaned file is saved as `WELFake_Cleaned.csv`.
+Texts that appeared with conflicting labels were removed entirely, and for the remaining duplicate texts only the first record was kept. The cleaned file is saved as `WELFake_Cleaned.csv`, which is the 62,164 articles loaded by `train_model.py`.
 
 | Label | Meaning | Articles |
 |---|---|---|
@@ -133,8 +123,8 @@ Confusion matrix on the test set:
 ## Run locally
 
 ```bash
-git clone https://github.com/ranyranemerto-cell/Fake-News-Classification-System-.git
-cd Fake-News-Classification-System-
+git clone https://github.com/ranyranemerto-cell/Fake-News-Classification-System.git
+cd Fake-News-Classification-System
 pip install -r requirements.txt
 python -m streamlit run app.py
 ```
