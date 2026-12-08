@@ -102,6 +102,19 @@ Confusion matrix on the test set:
 
 **Near-duplicate check (after grouping):** out of 12,434 test articles, 172 (1.38%) had a similarity of 0.80 or higher to a training article, and 38 (0.31%) had a similarity of 0.95 or higher. In total, 347 comparisons remain flagged across validation and test. These are possible near-duplicates, not proof of leakage, because many share only boilerplate text. Grouping reduces leakage but cannot guarantee that none remains.
 
+### External Manual Testing
+
+The application was additionally tested using 10 manually selected English-language news articles from external sources: 5 expected REAL-style and 5 expected FAKE-style articles.
+
+| Evaluation | Result |
+|---|---:|
+| Total articles tested | 10 |
+| Correct predictions | 4 |
+| Incorrect predictions | 6 |
+| Sample accuracy | **40%** |
+
+This was a small external test using selected articles. Its result is separate from the held-out test-set evaluation and does not represent the model's overall accuracy. The difference demonstrates that the model may produce incorrect predictions on newer or different news topics.
+
 ## Limitations
 
 - English-language news only.
