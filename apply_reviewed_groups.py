@@ -1,10 +1,7 @@
+
 import pandas as pd
 import shutil
 import os
-
-# ==========================================
-# 1. FILE SETTINGS
-# ==========================================
 
 FILE = "WELFake_Cleaned.csv"
 BACKUP_FILE = "WELFake_Cleaned_Backup_Before_Grouping.csv"
@@ -12,7 +9,6 @@ BACKUP_FILE = "WELFake_Cleaned_Backup_Before_Grouping.csv"
 if not os.path.exists(FILE):
     raise FileNotFoundError(f"{FILE} not found!")
 
-# Preserve original backup
 if not os.path.exists(BACKUP_FILE):
     shutil.copy2(FILE, BACKUP_FILE)
     print("Backup created successfully!")
@@ -26,12 +22,7 @@ required_columns = {"group_id", "label"}
 if not required_columns.issubset(df.columns):
     raise ValueError("Missing group_id or label column.")
 
-# ==========================================
-# 2. FIRST 30 REVIEWED PAIRS
-# ==========================================
-
 reviewed_pairs = [
-    # First 8
     (21199, 19681),
     (49820, 51196),
     (42945, 20576),
@@ -40,8 +31,6 @@ reviewed_pairs = [
     (29253, 53572),
     (1844, 5882),
     (16126, 55008),
-
-    # Next 7
     (37461, 27430),
     (26423, 2376),
     (30641, 17931),
@@ -49,8 +38,6 @@ reviewed_pairs = [
     (28126, 4230),
     (24239, 51703),
     (27200, 8031),
-
-    # Additional 8
     (110, 8107),
     (5735, 28772),
     (23111, 1576),
@@ -59,8 +46,6 @@ reviewed_pairs = [
     (26081, 57364),
     (29100, 24549),
     (19487, 12574),
-
-    # Previous 7
     (6250, 50283),
     (28772, 11618),
     (5735, 11618),
@@ -69,10 +54,6 @@ reviewed_pairs = [
     (19910, 55323),
     (8269, 21070),
 ]
-
-# ==========================================
-# 3. NEXT 11 REVIEWED PAIRS
-# ==========================================
 
 reviewed_pairs.extend([
     (867, 44159),
@@ -87,10 +68,6 @@ reviewed_pairs.extend([
     (55323, 35382),
     (9601, 22143),
 ])
-
-# ==========================================
-# 4. NEXT 13 REVIEWED PAIRS
-# ==========================================
 
 reviewed_pairs.extend([
     (10406, 15668),
@@ -107,11 +84,6 @@ reviewed_pairs.extend([
     (29995, 30343),
     (26766, 28246),
 ])
-
-# ==========================================
-# 5. ENTRIES 21-40
-# 15 REVIEWED PAIRS
-# ==========================================
 
 reviewed_pairs.extend([
     (40855, 10727),
@@ -131,11 +103,6 @@ reviewed_pairs.extend([
     (60348, 9995),
 ])
 
-# ==========================================
-# 6. ENTRIES 41-60
-# 16 REVIEWED PAIRS
-# ==========================================
-
 reviewed_pairs.extend([
     (61052, 4573),
     (22410, 10508),
@@ -153,11 +120,6 @@ reviewed_pairs.extend([
     (9238, 52550),
     (26273, 23062),
 ])
-
-# ==========================================
-# 6B. NEW REVIEWED PAIRS (near_duplicate_review.csv, 302 GROUP pairs)
-# Generated from text-overlap review. Label-consistent.
-# ==========================================
 
 reviewed_pairs.extend([
     (2147, 19095),
@@ -464,19 +426,16 @@ reviewed_pairs.extend([
     (8203, 19126),
 ])
 
-# Remove exact duplicate pairs (order-insensitive), keep original order
 _seen = set()
 _unique = []
+
 for _a, _b in reviewed_pairs:
     _key = tuple(sorted((_a, _b)))
     if _key not in _seen:
         _seen.add(_key)
         _unique.append((_a, _b))
-reviewed_pairs = _unique
 
-# ==========================================
-# 7. VALIDATE ALL REVIEWED PAIRS
-# ==========================================
+reviewed_pairs = _unique
 
 print("\nValidating reviewed pairs...")
 
@@ -506,10 +465,6 @@ if mismatches:
 
 print("All row indexes and labels validated!")
 
-# ==========================================
-# 8. UNION-FIND GROUPING
-# ==========================================
-
 parent = {
     group: group
     for group in df["group_id"].unique()
@@ -531,17 +486,12 @@ def union(group_a, group_b):
         parent[root_b] = root_a
 
 
-# Apply reviewed pairs
 for first, second in reviewed_pairs:
 
     group_a = df.iloc[first]["group_id"]
     group_b = df.iloc[second]["group_id"]
 
     union(group_a, group_b)
-
-# ==========================================
-# 9. UPDATE GROUP IDs
-# ==========================================
 
 df["group_id"] = [
     find(group)
@@ -552,15 +502,7 @@ df["group_id"] = pd.factorize(
     df["group_id"]
 )[0]
 
-# ==========================================
-# 10. SAVE UPDATED DATASET
-# ==========================================
-
 df.to_csv(FILE, index=False)
-
-# ==========================================
-# 11. SUMMARY
-# ==========================================
 
 print("\n======================================")
 print(" NEAR-DUPLICATE GROUPING COMPLETED")
