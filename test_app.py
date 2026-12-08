@@ -1,5 +1,3 @@
-# Quick test for the Fake News app. Run in the project folder:
-#   python test_app.py
 import json
 import os
 import joblib
@@ -63,7 +61,7 @@ else:
             print("  Result:", el.value)
         for el in at.warning:
             print("  Warning:", el.value)
-    # empty input
+            
     at = AppTest.from_file("app.py", default_timeout=60).run()
     classify = [b for b in at.button if b.label == "Classify News"][0]
     classify.click().run()
