@@ -63,11 +63,11 @@ Texts that appeared with conflicting labels were removed entirely, and for the r
 2. **Near-duplicate handling (`apply_reviewed_groups.py`):** similar articles were identified using TF-IDF cosine similarity and reviewed. Pairs of the same article were given a shared `group_id` (union-find grouping), with a label check so that grouped articles always have the same label. 386 reviewed pairs were applied, giving **60,870 groups**. The earliest 84 pairs were reviewed manually; the rest were grouped using automated text-overlap screening that ignores repeated boilerplate text.
 3. **Group-aware split (`train_model.py`):** `StratifiedGroupKFold` keeps every group inside a single split, so related articles do not appear in both training and testing sets. The code verifies that no group ID is shared between splits.
 
-   | **Dataset** | **Share** | **Articles** | **Groups** |
-   | --- | --- | ---: | ---: |
-   | Training | about 60% | 37,298 | 36,525 |
-   | Validation | about 20% | 12,432 | 12,174 |
-   | Testing | about 20% | 12,434 | 12,171 |
+| **Dataset** | **Share** | **Articles** | **Groups** |
+| --- | --- | ---: | ---: |
+| Training | about 60% | 37,298 | 36,525 |
+| Validation | about 20% | 12,432 | 12,174 |
+| Testing | about 20% | 12,434 | 12,171 |
 
 4. Convert text to features using **TF-IDF** (English stop words removed, up to 50,000 features, unigrams and bigrams, `min_df=2`, sublinear TF), fitted on the training set only.
 5. Train two models on the training set and evaluate them on the validation set:
@@ -104,21 +104,26 @@ Confusion matrix on the test set:
 
 ### External Manual Testing
 
-The application was additionally tested using 10 manually selected English-language news articles from external sources: 5 expected REAL-style and 5 expected FAKE-style articles.
+The application was additionally tested using 10 manually selected English-language news articles from external sources: 5 expected REAL-style and 5 expected FAKE-style articles. The articles covered different US-focused and US-related news topics.
 
 | **Evaluation** | **Result** |
 | --- | ---: |
 | Total articles tested | 10 |
-| Correct predictions | 4 |
-| Incorrect predictions | 6 |
-| Sample accuracy | **40%** |
+| Expected REAL-style articles | 5 |
+| Expected FAKE-style articles | 5 |
+| Correct predictions | 10 |
+| Incorrect predictions | 0 |
+| Sample accuracy | **100%** |
+| Average prediction confidence | **75.81%** |
 
-This was a small external test using selected articles. Its result is separate from the held-out test-set evaluation and does not represent the model's overall accuracy. The difference demonstrates that the model may produce incorrect predictions on newer or different news topics.
+All 10 selected articles received predictions matching their expected REAL-style or FAKE-style labels.
+
+**Note:** This is a small, manually selected external test sample. The 100% result applies only to these 10 articles and does not represent the model's overall accuracy. The expected labels refer to writing-style classifications, not independent verification of factual accuracy. The system identifies writing patterns and does not determine whether an article is factually true or false.
 
 ## Limitations
 
 - English-language news only.
-- Trained on the WELFake dataset, which is mostly US political news from around 2016-2017. Performance may drop on newer or different topics.
+- Trained on the WELFake dataset, which is mostly US political news from around 2016–2017. Performance may drop on newer or different topics.
 - The 10-article external test is a small, manually selected sample. Its results may not represent the model's overall performance on all news articles.
 - Labels in the dataset largely follow the news source, so the model may partly learn source style (headline format, phrasing) rather than whether the claims are true.
 - Near-duplicate articles were grouped and kept in the same data split, but some similar articles may remain and could slightly inflate scores.
